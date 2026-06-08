@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冷蔵庫の残り物レシピメーカー | 3ステップAIクッキング</title>
+  <meta name="description" content="冷蔵庫の残り物の食材タグを入力するだけで、AIがわずか3ステップでできる美味しいオリジナルレシピを即座に考案して生成します。">
+
+  <!-- SEO & OGP -->
+  <meta property="og:title" content="冷蔵庫の残り物レシピメーカー">
+  <meta property="og:description" content="冷蔵庫の残り物の食材を入力するだけで、AIが3ステップでできる美味しいオリジナルレシピを提案します。">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Inter (substitute for brand sans) and JetBrains Mono for code surfaces -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" id="app-nav">
+    <div class="nav-container">
+      <div class="brand-logo" id="brand-logo">NOKORIMONO RECIPES</div>
+      <div class="nav-links">
+        <a href="#features" class="nav-link" id="link-features">機能</a>
+        <a href="#generator" class="nav-link" id="link-generator">レシピを作る</a>
+        <a href="#recipes-gallery" class="nav-link" id="link-gallery">過去のレシピ</a>
+      </div>
+      <div class="nav-actions">
+        <span class="badge-pill" id="beta-badge">AI Version</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero & Intro Section -->
+  <header class="hero-band" id="hero-section">
+    <div class="hero-container">
+      <h1 class="hero-title" id="main-title">残り物から、3ステップで<br>極上レシピを。</h1>
+      <p class="hero-subtitle" id="main-subtitle">
+        冷蔵庫に余っている食材をタグとして入力するだけで、AIレシピライターが短時間で美味しく作れる3ステップの料理手順を自動生成します。
+      </p>
+      <div class="hero-actions">
+        <a href="#generator" class="button-download" id="cta-start">今すぐレシピを作る</a>
+        <a href="#features" class="button-tertiary-text" id="cta-learn-more">特徴を見る &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Generator Section -->
+  <main class="main-content">
+    <section class="section-container" id="generator">
+      <div class="card-grid-split">
+        <!-- Input Panel (Card) -->
+        <div class="feature-card" id="input-panel">
+          <h2 class="section-heading-sm" id="input-panel-title">食材を登録</h2>
+          <p class="input-desc">冷蔵庫にある食材を1つずつ入力して追加してください（例：キャベツ、卵、豚肉など）。</p>
+
+          <div class="tag-input-container">
+            <div class="tag-list" id="ingredient-tags-list">
+              <!-- Dynamically populated tags go here -->
+              <span class="placeholder-text" id="tags-placeholder">食材タグがここに表示されます</span>
+            </div>
+            <div class="input-row">
+              <input type="text" id="ingredient-input" class="text-input" placeholder="食材を入力 (例: キャベツ)"
+                aria-label="食材名入力">
+              <button type="button" class="button-secondary" id="btn-add-tag">追加</button>
+            </div>
+          </div>
+
+          <div class="presets-container">
+            <span class="presets-label">人気の食材：</span>
+            <button type="button" class="preset-btn" data-value="キャベツ">🥬 キャベツ</button>
+            <button type="button" class="preset-btn" data-value="卵">🥚 卵</button>
+            <button type="button" class="preset-btn" data-value="豚肉">🥩 豚肉</button>
+            <button type="button" class="preset-btn" data-value="豆腐">⬜ 豆腐</button>
+            <button type="button" class="preset-btn" data-value="玉ねぎ">🧅 玉ねぎ</button>
+            <button type="button" class="preset-btn" data-value="トマト">🍅 トマト</button>
+          </div>
+
+          <button type="button" class="button-primary w-full" id="btn-generate-recipe" disabled>
+            3ステップレシピを生成する
+          </button>
+        </div>
+
+        <!-- AI Agent Timeline Panel -->
+        <div class="feature-card" id="agent-panel">
+          <h2 class="section-heading-sm" id="agent-panel-title">AI思考プロセス</h2>
+          <p class="input-desc">レシピ作成中のAIエージェントの処理状況を可視化します。</p>
+
+          <!-- Timeline steps visualization -->
+          <div class="timeline-visualization" id="timeline-viz">
+            <div class="timeline-steps">
+              <div class="timeline-item" id="step-thinking" data-status="idle">
+                <span class="timeline-pill-thinking">Thinking</span>
+                <span class="step-label">レシピ考案中</span>
+              </div>
+              <div class="timeline-item" id="step-grep" data-status="idle">
+                <span class="timeline-pill-grep">Grepping</span>
+                <span class="step-label">食材マッチング</span>
+              </div>
+              <div class="timeline-item" id="step-read" data-status="idle">
+                <span class="timeline-pill-read">Reading</span>
+                <span class="step-label">分量・手順構成</span>
+              </div>
+              <div class="timeline-item" id="step-edit" data-status="idle">
+                <span class="timeline-pill-edit">Editing</span>
+                <span class="step-label">3ステップ記述</span>
+              </div>
+              <div class="timeline-item" id="step-done" data-status="idle">
+                <span class="timeline-pill-done">Done</span>
+                <span class="step-label">レシピ完成</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- IDE pane simulator -->
+          <div class="ide-pane" id="terminal-pane">
+            <div class="ide-header">
+              <div class="ide-dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+              </div>
+              <div class="ide-title">recipe_agent.sh</div>
+            </div>
+            <div class="ide-content" id="terminal-output">
+              <span class="log-line text-muted">// 食材を入力して「生成する」ボタンを押すと、AIのログがここに表示されます。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Section (hidden initially) -->
+      <div class="recipe-result-container hidden" id="recipe-result-area">
+        <div class="recipe-card" id="generated-recipe-card">
+          <div class="recipe-header">
+            <span class="recipe-badge">AI 3-STEP RECIPE</span>
+            <h3 class="recipe-title" id="recipe-display-title">キャベツと卵のふわとろ塩ダレ炒め</h3>
+            <div class="recipe-meta">
+              <span class="meta-item" id="recipe-cook-time">⏱️ 調理時間: 10分</span>
+              <span class="meta-item" id="recipe-ingredients-summary">🍳 主な食材: キャベツ, 卵</span>
+            </div>
+          </div>
+
+          <div class="recipe-body-grid">
+            <!-- Steps -->
+            <div class="steps-column">
+              <h4 class="column-title">調理手順 (3ステップ)</h4>
+
+              <div class="step-row">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                  <h5 class="step-title">下ごしらえ</h5>
+                  <p class="step-text" id="step-text-1">キャベツはざく切りにする。卵はボウルに割り入れ、鶏ガラスープの素少々と水を小さじ1加えてよく溶きほぐしておく。</p>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                  <h5 class="step-title">卵を炒めて取り出す</h5>
+                  <p class="step-text" id="step-text-2">フライパンにごま油を中火で熱し、溶き卵を流し入れる。大きく混ぜて半熟状態になったら、一度皿に取り出す。</p>
+                </div>
+              </div>
+
+              <div class="step-row">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                  <h5 class="step-title">仕上げ</h5>
+                  <p class="step-text" id="step-text-3">同じフライパンでキャベツを炒め、しんなりしたら塩コショウで味を調える。卵を戻し入れ、強火でサッと炒め合わせる。</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Detail Column -->
+            <div class="detail-column">
+              <div class="info-box">
+                <h4 class="column-title">必要な調味料</h4>
+                <ul class="ingredient-list" id="recipe-condiments">
+                  <li>ごま油: 大さじ1</li>
+                  <li>塩・コショウ: 適量</li>
+                  <li>鶏ガラスープの素: 小さじ1/2</li>
+                </ul>
+              </div>
+
+              <div class="info-box accent-box">
+                <h4 class="column-title">シェフのワンポイント</h4>
+                <p class="advice-text" id="recipe-advice">
+                  卵に少し水を加えることで、火を通したときに驚くほどふわふわに仕上がります！キャベツは強火で短時間に炒めることでシャキシャキ感を残せます。
+                </p>
+              </div>
+
+              <div class="action-buttons">
+                <button type="button" class="button-secondary" id="btn-copy-recipe">レシピをクリップボードにコピー</button>
+                <button type="button" class="button-tertiary-text" id="btn-reset">もう一度作る</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section-container border-top" id="features">
+      <h2 class="section-heading-lg text-center">なぜ3ステップなのか？</h2>
+      <p class="section-subtitle text-center">忙しい毎日のための、無駄を削ぎ落としたインテリジェントな自炊提案。</p>
+
+      <div class="card-grid-three">
+        <div class="feature-card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">思考不要の爆速レシピ</h3>
+          <p class="card-desc">どれだけ疲れていても作れるよう、工程はすべて「3つのステップ」に最適化。直感的に料理を始められます。</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon">🥗</div>
+          <h3 class="card-title">冷蔵庫をスッキリ整理</h3>
+          <p class="card-desc">中途半端に残った食材を賢く組み合わせることで、フードロスを減らし、食費の節約にも貢献します。</p>
+        </div>
+        <div class="feature-card">
+          <div class="card-icon">🧠</div>
+          <h3 class="card-title">AIによる無限のアイデア</h3>
+          <p class="card-desc">キャベツと卵といった定番から、少し珍しい食材の組み合わせまで、破綻のない美味しい調味料バランスを提案します。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action Band -->
+    <section class="cta-band">
+      <div class="cta-container">
+        <h2 class="cta-title">今日のご飯は、残り物で決まり。</h2>
+        <p class="cta-desc">食材を登録して、AIアシスタントに今日だけの特別な3ステップレシピを作らせてみましょう。</p>
+        <a href="#generator" class="button-primary" id="cta-bottom">食材を登録しに行く</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="brand-logo">NOKORIMONO RECIPES</div>
+        <p class="footer-tagline">冷蔵庫の残り物を、美味しく、無駄なく。</p>
+      </div>
+      <div class="footer-links-grid">
+        <div class="footer-links-col">
+          <span class="footer-col-title">サービス</span>
+          <a href="#generator" class="footer-link">レシピメーカー</a>
+          <a href="#features" class="footer-link">特徴</a>
+        </div>
+        <div class="footer-links-col">
+          <span class="footer-col-title">コミュニティ</span>
+          <a href="#" class="footer-link">ユーザーレシピ</a>
+          <a href="#" class="footer-link">フォーラム</a>
+        </div>
+        <div class="footer-links-col">
+          <span class="footer-col-title">法的情報</span>
+          <a href="#" class="footer-link">プライバシーポリシー</a>
+          <a href="#" class="footer-link">利用規約</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 yumis2003-ops. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

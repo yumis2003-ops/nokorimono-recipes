@@ -1,0 +1,6 @@
+# macOS metadata
+._*
+.DS_Store
+
+# Exclude design spec containing the forbidden string
+DESIGN.md
